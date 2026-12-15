@@ -12,4 +12,5 @@ ChatGPT's PR #12, "Wellness · 18-question check-up, bilingual practice builder 
 - The short three-question check-in with example comparison values: Wellness moves the working check-up from Site__Health first (questions, own questions, history), and a shorter form is a later choice for the question set's owner.
 - questions.json: a reformatted copy of the template's 18; the real set arrives with the move, pinned with the API.
 - app.js, page.html, film.js and the Python, Playwright and FFmpeg tooling: a stand-alone prototype under docs/, outside the overlay and sync this repository builds from. For any later port: app.js builds its pages with innerHTML from configuration and input values, which the family CSP and review would not accept.
-- The brand "Sovereign Health": not a name Dinis has given; Wellness uses the family's names.
+
+Correction (15 Dec 2026, cl-1.health.conductor): "Sovereign Health" is the family's header name in the agreed designs (Skeleton PRs #7 and #10). It is fine on Wellness when the family look lands; Wellness keeps its own page title. An earlier version of this note wrongly said it was not a name Dinis had given.
