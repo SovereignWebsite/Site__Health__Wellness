@@ -1,0 +1,11 @@
+#hc-credit { display:inline-flex; align-items:center; font: 600 14px/1.45 system-ui,sans-serif; letter-spacing:normal; text-align:left; color:#163849 }
+#hc-credit[hidden] { display:none }
+#hc-credit .credit { display:inline-flex; align-items:center; box-sizing:border-box; cursor:pointer; padding:10px 16px; min-height:42px; border:1px solid #b9dcd3; border-radius:24px; font:inherit; color:#07584d; background:#e4f6ee; white-space:nowrap; font-variant-numeric:tabular-nums; text-decoration:none }
+#hc-credit .credit:hover { background:#c9f1e3 }
+#hc-credit .credit:focus-visible { outline:3px solid #086455; outline-offset:2px }
+#hc-credit .sim { margin-left:.5rem; padding:.05rem .4rem; border-radius:.4rem; font-size:.68rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#07584d; background:#ffffffb0; vertical-align:.08em }
+#hc-credit.corner { position:fixed; right:1rem; bottom:1rem; z-index:50 }
+#hc-credit .credit.due { background:#fff0df; color:#903e0a; border-color:#de9558 }
+@media print { #hc-credit { display:none } }
+
+main pre { overflow-wrap:anywhere }

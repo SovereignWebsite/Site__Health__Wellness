@@ -1,0 +1,30 @@
+{
+ "privacy/index.html": {
+  "title": "Privacy: Wellness",
+  "description": "What this site collects and where it is kept: in your own Google account. None of your health data comes to us.",
+  "main": "privacy.html"
+ },
+ "index.html": {
+  "title": "Wellness | How are you feeling today?",
+  "description": "A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.",
+  "main": "check-up.html"
+ },
+ "how-it-works/index.html": {
+  "title": "How it works: Wellness",
+  "description": "Check in, compare your check-ups, and keep your record in your own Google Drive.",
+  "main": "how-it-works.html"
+ },
+ "visit/index.html": {
+  "title": "Check-up: Wellness",
+  "description": "Answer a short check-up, compare it with earlier ones, and keep your record in your own browser or Google Drive."
+ },
+ "google/index.html": {
+  "title": "Sign in: Wellness",
+  "description": "Sign in with Google to keep your check-ups in your own Google Drive, encrypted in your browser first."
+ },
+ "terms/index.html": {
+  "title": "Terms: Wellness",
+  "description": "Free, as is, information not medical advice; your data stays in your own Google account.",
+  "main": "terms.html"
+ }
+}
