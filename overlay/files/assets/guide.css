@@ -1,7 +1,7 @@
 /* Field Guide and Motion Lab. Keep the family component and its pinned files separate. */
 :root{--paper:#faf7ed;--text:#193e32;--quiet:#35554d;--signal:#8c401e;--edge:#bac8bb;--action:#174a39;--on:#fff;--sheet:#fffef8;--face:Georgia,serif;--mist:#cddfd2}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}}
-:root[data-theme=dark]{--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}
+/* Dark (Motion Lab): on pages with the Light/Dark switch the sync generates assets/dark/guide.css from this block, under :root[data-theme="dark"]; here it applies only without scripts (as the sync does for SWITCH_SHEETS). */
+@media (prefers-color-scheme:dark) and (scripting:none){:root{--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}}
 /* Health Studio, December 2026. Local presentation only. The keeper owns /family/. */
 :root{--guide-font:var(--fam-font,system-ui,sans-serif)}
 body:has(.guide-head){--fg:var(--text);--bg:var(--paper);--accent:var(--action);--line:var(--edge);--muted:var(--quiet);background:var(--paper);color:var(--text);font-family:var(--guide-font)}
@@ -48,7 +48,7 @@ body:has(.guide-head) .study .figs svg{background:radial-gradient(circle closest
 body:has(.guide-head) .study .figs+p{font-size:.9rem;line-height:1.5;text-align:center}
 body:has(.guide-head) .study figure{min-width:0}
 body:has(.guide-head) .study .tools{gap:.55rem}
-body:has(.guide-head) main a:not(.go,.google-login,.primary){color:var(--action)}
+body:has(.guide-head) main a:not(.go,.google-login,.primary,.cta a){color:var(--action)}
 body:has(.guide-head) main .study .fine a{color:var(--action)}
 body:has(.guide-head) .family-credit{z-index:4}
 @media(min-width:1100px){body:has(.family-credit) header.guide-head{padding-right:8rem}}
@@ -65,7 +65,7 @@ body:has(.guide-head) .family-credit{z-index:4}
 }
 @media(max-width:550px){body header.guide-head .clinic{order:4}body header.guide-head nav:is(.own,[aria-label]){flex:1 1 62%}body header.guide-head nav a{font-size:.82rem}body header.guide-head .switcher button{padding-inline:.55rem}}
 body:has(.guide-head) main#main>:not(.study,.guide-notes){max-width:76ch}
-body:has(.guide-head) main#main h2:not(#guide-title){font:400 clamp(1.65rem,3vw,2.25rem)/1.1 var(--face);letter-spacing:-.04em;color:var(--text);margin:2.2rem 0 .8rem}
+body:has(.guide-head) main#main h2:not(#guide-title,.cta h2){font:400 clamp(1.65rem,3vw,2.25rem)/1.1 var(--face);letter-spacing:-.04em;color:var(--text);margin:2.2rem 0 .8rem}
 body:has(.guide-head) main#main>.study{padding-block:clamp(1.75rem,4.5vw,4.5rem)}
 body:has(.guide-head) main#main .words a.guide-primary{background:var(--action);color:var(--on);display:inline-block;text-decoration:none;font-weight:700;border-radius:.55rem;padding:.78rem 1.12rem}
 .guide-links{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem 1.25rem;font:700 .96rem/1.5 var(--guide-font);margin:1.6rem 0 1.1rem}

@@ -563,7 +563,7 @@
   },
   "index.html": {
    "template": "1862a0f2461955dd620aaf314aaf7b09fd2753d83c89c43f960304ff98a3ead4",
-   "written": "2d104ee6aef5a9d79501e4ccb8f9d3c74c0a444a730a582198fbe879a983653a",
+   "written": "14f68497b41f7656d21d9474bb3a2cfb94257be77cfb268095dc89def596b6a9",
    "how": "overlay"
   },
   "js/adaptive.mjs": {
@@ -1023,7 +1023,7 @@
   },
   "assets/guide.css": {
    "template": null,
-   "written": "cc70aa2337b9104e2817a36563428f9cafd0fd9a3e9786801331e12b17fec83e",
+   "written": "3989e3b39b92e85b7507e5870fd3124bcb8932972eefed94cf15de7973baa176",
    "how": "overlay"
   },
   "assets/health-site.css": {
@@ -1118,7 +1118,7 @@
   },
   "assets/dark/guide.css": {
    "template": null,
-   "written": "3e43e80fd050eab415ccbd357932aaa28e235945b004970ed0d9c6d11ddd4e19",
+   "written": "1cdeaf61fb5d81b53eab60b818815832067feb641f1c24b17359a5eebc2de942",
    "how": "generated"
   },
   "assets/dark/health-site.css": {

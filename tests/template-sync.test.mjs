@@ -393,7 +393,16 @@ test('family.json regions are body-map areas of the pinned API, each in one site
 // The check-up's home moved here (cl-1.health.site's cut-over, 4430a7c): the hub keeps Digital Me and its routes.
 test('the home page is the check-up: no hub module, no /check-up/ copy, no shell pages, no signed-in redirect', () => {
   const s = readFileSync('site/index.html', 'utf8');
-  assert.match(s, /<h1>Record how you are, and see it change over time\.<\/h1>/);
+  // The Field Guide look of cg-1 PR #2 on the check-up home (cl-8.health.conductor, 16 Dec 2026 ~19:00Z).
+  assert.match(s, /<h1>How have <em>you been\?<\/em><\/h1>/);
+  assert.match(s, /<header class="mast guide-head">/);
+  assert.match(s, /<link rel="stylesheet" href="\/assets\/guide\.css">\n<link rel="stylesheet" href="\/assets\/dark\/guide\.css">/);
+  assert.match(s, /<a class="guide-primary google-login" href="\/google\/">/, 'the main door health-nav.mjs turns into "Your Digital Me"');
+  assert.match(s, /Fictional week · Sleep/);
+  const dark = readFileSync('site/assets/dark/guide.css', 'utf8');
+  assert.match(dark, /:root\[data-theme="dark"\] \{[^}]*--paper:#031026/, 'Motion Lab dark, as the sheet\'s own dark block');
+  assert.doesNotMatch(dark, /\[data-theme="dark"\]\[data-theme=dark\]/, 'no dark block turned back to light');
+  assert.match(readFileSync('site/assets/guide.css', 'utf8'), /@media \(prefers-color-scheme:dark\) and \(scripting:none\)\{/);
   assert.match(s, /<link rel="canonical" href="https:\/\/wellness\.health\.sovereignweb\.site\/">/);
   assert.match(s, /<section class="band family" id="family"/);
   assert.equal(existsSync('site/js/hub.mjs'), false);

@@ -156,6 +156,9 @@ function transform(html, path) {
   // DM Sans from /family/fonts/ (the family files): font-src 'self' (cl-1.health.conductor, 15 Dec 2026 ~22:59Z).
   s = s.replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*?)(; base-uri)/, "$1; font-src 'self'$2");
   const mast = /<header class="mast">/.test(s);
+  // The home page wears the Field Guide look of cg-1 PR #2 (overlay/files/assets/guide.css, its dark sheet generated
+  // like every other; cl-8.health.conductor 16 Dec 2026 ~19:00Z: carry the designed look onto the check-up home).
+  if (mast && path === 'index.html') s = s.replace(/<\/head>/, '<link rel="stylesheet" href="/assets/guide.css">\n</head>');
   const foot = s.lastIndexOf('</footer>');
   if (mast) {
     s = darkLinks(s).replace(/<\/head>/, `${style}\n<script type="module" src="/js/health-nav.mjs"></script>\n</head>`).replace(/<header class="mast">/, `${topBar}\n<header class="mast">`);
@@ -185,6 +188,7 @@ function transform(html, path) {
   s = s.replace(/<footer>([\s\S]*?)<\/footer>/g, (m) => m.replace(new RegExp(`<a href="(?:\\.\\.\\/)*(?:${GONE})\\/[^"]*">[^<]*<\\/a>`, 'g'), ''));
   // Links to pages this site leaves out fail the sync (checked after the overlay for overlaid pages).
   if (!overlaid.has(path)) refuseGone(s, path);
+  if (mast && path === 'index.html') s = s.replace('<header class="mast">', '<header class="mast guide-head">');
   return s;
 }
 function refuseGone(s, path) {
