@@ -10,9 +10,9 @@ import json, re
 
 root = Path(__file__).resolve().parents[1]
 site = root / 'site'
-menu = json.loads((root / 'tools/local-menu.json').read_text())
+menu = json.loads((root / 'tools/local-menu.json').read_text(encoding='utf-8'))
 for page in sorted(site.rglob('*.html')):
-    source = page.read_text()
+    source = page.read_text(encoding='utf-8')
     path = '/' + page.relative_to(site).as_posix().removesuffix('index.html')
     if 'data-health-family' not in source or not re.search(r'<header class="top(?: guide-head)?">', source):
         continue
@@ -38,4 +38,4 @@ for page in sorted(site.rglob('*.html')):
     source = re.sub(r'<header class="top(?: guide-head)?">.*?</header>', replace_header, source, count=1, flags=re.S)
     if 'assets/local-nav.css' not in source:
         source = source.replace('</head>', '<link rel="stylesheet" href="/assets/local-nav.css">\n</head>', 1)
-    page.write_text(source)
+    page.write_text(source, encoding='utf-8')
