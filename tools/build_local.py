@@ -1,6 +1,8 @@
-"""Rebuild static local navigation. tools/local-menu.json is the site's menu from
-Site__Health overlay/files/family/family.json. Keep the pinned bar independent.
-Run before regenerating product and ingredient pages from the privacy shell.
+"""Rebuild the local navigation in this site's own seed pages (site/**/*.html with a <header class="top">).
+tools/local-menu.json is Wellness's menu object from the hub's family.json (Site__Health site/family/family.json,
+sites[id="wellness"].menu); tests/family.test.mjs checks they agree. The family bar is left to /family/.
+Pages built by tools/sync-template.sh (header class "mast", once the check-up lands) take their menu from
+overlay/partials/ instead, so this script never touches them.
 """
 from pathlib import Path
 from html import escape
@@ -12,7 +14,7 @@ menu = json.loads((root / 'tools/local-menu.json').read_text())
 for page in sorted(site.rglob('*.html')):
     source = page.read_text()
     path = '/' + page.relative_to(site).as_posix().removesuffix('index.html')
-    if 'data-health-family' not in source or not re.search(r'<header class="(?:top|mast)(?: guide-head)?">', source):
+    if 'data-health-family' not in source or not re.search(r'<header class="top(?: guide-head)?">', source):
         continue
     def link(pair, clinic=False):
         title, url = pair
@@ -33,7 +35,7 @@ for page in sorted(site.rglob('*.html')):
         if re.search(pattern, header, re.S):
             return re.sub(pattern, lambda _: html, header, count=1, flags=re.S)
         return header.replace('</header>', '  ' + html + '\n</header>')
-    source = re.sub(r'<header class="(?:top|mast)(?: guide-head)?">.*?</header>', replace_header, source, count=1, flags=re.S)
+    source = re.sub(r'<header class="top(?: guide-head)?">.*?</header>', replace_header, source, count=1, flags=re.S)
     if 'assets/local-nav.css' not in source:
         source = source.replace('</head>', '<link rel="stylesheet" href="/assets/local-nav.css">\n</head>', 1)
     page.write_text(source)
