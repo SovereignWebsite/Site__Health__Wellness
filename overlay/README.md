@@ -16,7 +16,7 @@ Below, Site__Health's description of the changes, which still apply here except 
 ## Left out (tools/sync-template.mjs, EXCLUDE)
 - This repository's own: CNAME, keys/, llms.txt, data/agents.json, and the seeded admin/index.html, agents/, policy/, start/.
 - admin/agents/ (the template's own development activity).
-- Tight go-to-market site (Dinis ~19:11Z): articles/, presentations/ (doctor and sharing material), demo/, check/, admin/digital-me/, admin/questions/, admin/decisions/, customise/ (the template's page for businesses) and their scripts and styles, terms/ (test-data terms; no live terms until Dinis gives their substance).
+- Tight go-to-market site (Dinis ~19:11Z): articles/, presentations/ (doctor and sharing material), demo/, check/, admin/digital-me/, admin/questions/, admin/decisions/, customise/ (the template's page for businesses) and their scripts and styles. (terms/ is not left out: overlay/pages/terms.html replaces the template's test-data terms.)
 - Phase one, no sharing: sharing/ and example-sharing/ (template 8fd6e02 on).
 - Scripts and styles shipped but never loaded here. (The visit's pages and their example twins stay: js/visit-pages.mjs routes the visit's steps to them.)
 - Phase one, no sharing with a doctor: doctor/, js/doctor-page.mjs, assets/doctor.css. The visit page's simulated sharing step is inside the template's visit.mjs; turning it off needs a template option (asked).
@@ -25,7 +25,7 @@ Below, Site__Health's description of the changes, which still apply here except 
 - A reviewed, attested one-file fix from a later template commit, with no dependency on a newer API version, can be taken alone: path and full commit, one per line; the sync checks the commit comes after the synced one and records it in site/template.json under "overrides". The next full sync empties the list.
 
 ## The template's API (docs/api-guide.md in the template)
-- Only the pinned, released version folder is copied (tools/sync-template.mjs, API: v0.2 today), byte for byte; the sync refuses it unless its manifest.json has the pinned sha256 and every file matches the manifest. api/latest/, other versions and the version in progress are left out.
+- Only the pinned, released version folder is copied (tools/sync-template.mjs, API: v0.9 today), byte for byte; the sync refuses it unless its manifest.json has the pinned sha256 and every file matches the manifest. api/latest/, other versions and the version in progress are left out.
 - js/api.mjs, the one file through which the template's pages reach the API, is rewritten to import the pinned folder and to call configure(healthConfig, { lock: true }) before any page code runs.
 - The template's tools/stamp-assets.mjs comes with the sync, so the build leaves the frozen folder and its G17 copy byte for byte.
 
