@@ -1,0 +1,17 @@
+{
+  "agent": "cl-8.omkneehealth.wellness@dinis",
+  "session": "https://claude.ai/code/session_015gaHddek2nfBx2NYqMw8pP",
+  "status": "active",
+  "fingerprint": "sha256:69b9704b523dbc4b",
+  "signing_fingerprint": "sha256:0b0e419b11d9c471",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPzJQM+gzKfTIhkVQfZd3mRAWbn1dyUEyYPZCHXFaoUwR4dW3wtchWquVE8wn6Bu4AQKfXwrMHbIY/E1QWDH230=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAmYgm4IwopFbCuM9/e3CW\nuxsAJG+IVog9EtIGdtBnBkPC/yr28T0Gs4nRPatJIIx5/6qfBm7+5y1mzK/UNTnu\nn2nCsA9gqSv8x/AcdeKWYzrrnYGrjlxnpo4kz/tjq9YJq8ksHt59zRsLDAbsCxwi\n/OxViCUO2MVMjnOp2jY6xGXViTwy46WpaqMy5g1rzEFYHVMvkCkPQwP+eoaw/WMr\nNcsMxbAx/p/pCcgV2AuCc9SVtURxwZv54BJ0gtOPmLy5HduGVVxwZOma15bwpKXf\nCQSvgaeEuqqkk9RgJL1PL6sXEugRCtHBIrdNrsk+78QO4jGTvsGUbmWHN/LaiHRn\novO/bx99vYNnOKNoYQBlJk6Fg8ztDMGCXKzfiFzyqxRHWHieA8xDsbAiGVlqI2En\nB17FbAAdoF689vRt2ykKcEPRywFCVLESrXaEziYLvfhe3x7pmeA/6sl27hfAlKrs\nZlOIFgLB1mxIru+YYPcICvHgEj66jNwnCIeIpbaWgzSdmwLOuGSMxVW0RChq6q4d\nz9MaNY/qiB3jUUtf8ErTqMYrrpEQgR8OpTx4IO8iQhf4Db6cgfqs1VUn0MKz7Zl1\nbW61/zzOQIaWG9d3mHzBVDI9GP1A4JwS+07SnzXCs9xAKJmOS3hns8joUBDNuYEJ\nirVF2VPWDrS8za3BDZ6ED2sCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE/MlAz6DMp9MiGRVB9l3eZEBZufV3\nJQTJg9kIdcVqhTBHh1bfC1yFaq5UTzCfoG7gBAp9fCswdshj8TVBYMfbfQ==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-8-omkneehealth-wellness-sovereignwebsite",
+    "fingerprint": "sha256:69b9704b523dbc4b",
+    "signing_fingerprint": "sha256:0b0e419b11d9c471"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+}
