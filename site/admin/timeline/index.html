@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Visit timeline: Wellness</title>
 <meta name="description" content="A timeline of every request and file a visit loads in this browser, with timings and sizes, for benchmarking. Kept in this browser only; no health values.">
 <meta property="og:type" content="website">
@@ -36,6 +36,8 @@
 <link rel="stylesheet" href="../../assets/dark/admin-timeline.css">
 <script type="module" src="../../js/meter.mjs"></script>
 <script type="module" src="../../js/timeline-page.mjs"></script>
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 <script src="/js/health-theme.js"></script>
 <link rel="stylesheet" href="/family/health-family.css">
 <link rel="stylesheet" href="/assets/health-site.css">
@@ -119,6 +121,7 @@
   <div class="health-credit">
     <p>Technology by <a href="https://riskmandate.ai/">RiskMandate</a>.</p>
     <p>Information, not medical advice. <a href="/privacy/">Privacy</a>. <a href="mailto:agent@riskmandate.ai">Contact us</a>. Based on the <a href="https://health-check.template.sovereignweb.site/">health check template</a>.</p>
+    <p>This site counts visits, with no health data: <a href="/privacy/#counting">how</a>. <span data-sg-obs-panel></span></p>
   </div>
 </footer>
 </body>

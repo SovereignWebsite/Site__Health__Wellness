@@ -6,7 +6,7 @@ The check-up moved here from Site__Health (Dinis, 15 Dec 2026 ~23:20Z: "the well
 - The address is https://wellness.health.sovereignweb.site and the site name Wellness (titles, og:site_name, og:image:alt, the source code link).
 - The same Google app as Health, so people's existing check-ups are found: Health's client health-hub (Dinis added this origin, ~23:30Z 15 Dec 2026), the same client project, storePrefix "health", titles "Health responses" and "Health pains", API v0.9. tests/template-sync.test.mjs fails if any of them changes.
 - The home page is the check-up's (pages/check-up.html, with the family list); the hub's home, hub.mjs and its styles stay on Site__Health. digital-me/ stays here only until hub stage B, when the hub's Digital Me reads this site's data.
-- No visit counting yet: no assets/obs/, so the sync adds no counting scripts and no counting host (OBS_ON), the footer and the privacy page say nothing comes to us. Counting comes with this site's own sg-obs config and its privacy wording, in one commit.
+- Visit counting with this site's own sg-obs config (files/assets/obs/config.js, from Site__Template__Observability sites/wellness.health.sovereignweb.site/site.json at df8d134, enabled; Dinis said yes with Health's settings, 16 Dec 2026). The sync adds the counting scripts and host only while that file exists (OBS_ON).
 - No sponsor line in the footer credit until a sponsor is given for this site.
 - The privacy page says that this site and Health share one sign-in and the same files, and that removing the app's access at Google removes both.
 - assets/wellness.css (Site__Health__Skeleton's cg-1.health.skeleton, PR #1 here) is staged in files/ but no page loads it yet.

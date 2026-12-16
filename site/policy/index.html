@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How this site is governed: Wellness</title>
 <meta name="description" content="The Agent Behaviour Policy for this site: which agents may work on it, what they may change, and what is checked before anything is published.">
@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="/policy/policy.css">
 <link rel="stylesheet" href="/family/health-family.css">
 <script type="module" src="/family/health-family.mjs"></script>
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,6 +69,7 @@
 
 <footer>
 A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Wellness">github.com/SovereignWebsite/Site__Health__Wellness</a>.
+<p>This site counts visits, with no health data: <a href="/privacy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 </footer>
 </main>
 </body>

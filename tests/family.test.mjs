@@ -52,7 +52,7 @@ test('the home page lists the family: live sites linked, the others named but no
   }
 });
 
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'";
 
 test('every page has one family CSP, whole value, and no inline style, script or handler', () => {
   for (const p of all) {
