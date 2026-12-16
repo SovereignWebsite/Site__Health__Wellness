@@ -1011,9 +1011,29 @@
    "written": "99d28fdd3b58080bc9addc876c6923370de3ae4493e8ddf8714c696f60318294",
    "how": "overlay"
   },
+  "assets/brand.LICENCES.json": {
+   "template": null,
+   "written": "93029f6d674fd1cedabd2ae39863c687a3793791fe517944924aa8b18de53bda",
+   "how": "overlay"
+  },
+  "assets/brand.svg": {
+   "template": null,
+   "written": "b0c3895afa88f7cf5b96a5fc48ea94f7623e90f13b1bc9cb6f0eebfcf79cebd2",
+   "how": "overlay"
+  },
+  "assets/guide.css": {
+   "template": null,
+   "written": "cc70aa2337b9104e2817a36563428f9cafd0fd9a3e9786801331e12b17fec83e",
+   "how": "overlay"
+  },
   "assets/health-site.css": {
    "template": null,
    "written": "52acedade692c5e5473afe38e907b46e21c3eb0c42220aa036de0f26aa4848ac",
+   "how": "overlay"
+  },
+  "assets/pulse.svg": {
+   "template": null,
+   "written": "3ff42632fc2a4562d881ed8d33be4cd56fe9905e7d6f21ba97e7225f5658cda2",
    "how": "overlay"
   },
   "assets/wellness.css": {
@@ -1043,7 +1063,7 @@
   },
   "family/health-family.css": {
    "template": null,
-   "written": "2c1a522b5bfee19ffb13552f97febbfbf0a54a30eb02091eaaa618b39014bbf9",
+   "written": "74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6",
    "how": "overlay"
   },
   "family/health-family.mjs": {
@@ -1094,6 +1114,11 @@
   "assets/dark/doc.css": {
    "template": null,
    "written": "242bb64090fc3c8734cfd81924df408f4b1469936a1e2094e24416dc93d3772d",
+   "how": "generated"
+  },
+  "assets/dark/guide.css": {
+   "template": null,
+   "written": "3e43e80fd050eab415ccbd357932aaa28e235945b004970ed0d9c6d11ddd4e19",
    "how": "generated"
   },
   "assets/dark/health-site.css": {
