@@ -16,9 +16,9 @@ const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
 });
 const all = pages('site');
 
-test('the family files are byte for byte Site__Health 7c73a03', () => {
+test('the family files are byte for byte Site__Health 924e835', () => {
   const pins = {
-    'site/family/family.json': '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4',
+    'site/family/family.json': '85464596b2071920eb3ea8962386caaa471eb24322b1c1dd8c5cb764e01871a7',
     'site/family/health-family.css': '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6',
     'site/family/health-family.mjs': '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea',
     'site/family/fonts/DMSans_400Regular.woff': '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427',
@@ -63,5 +63,18 @@ test('every page has one family CSP, whole value, and no inline style, script or
     assert.equal(csp[1], CSP, p);
     assert.ok(!/<style[\s>]/.test(h) && !/\sstyle="/.test(h) && !/\son[a-z]+="/.test(h), p);
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
+  }
+});
+
+test('the local menu is Wellness\'s menu in family.json, and every seed page with header.top shows it (cg-1 PR #3)', () => {
+  const fam = JSON.parse(read('site/family/family.json'));
+  const menu = fam.sites.find((s) => s.id === 'wellness').menu;
+  assert.deepEqual(JSON.parse(read('tools/local-menu.json')), menu);
+  const seed = all.filter((p) => /<header class="top(?: guide-head)?">/.test(read(p)));
+  assert.ok(seed.length >= 5);
+  for (const p of seed) {
+    const h = read(p);
+    for (const [title, url] of menu.links) assert.ok(h.includes(`href="${url}"`) && h.includes(`>${title}</a>`), `${p}: ${title}`);
+    assert.ok(h.includes('<link rel="stylesheet" href="/assets/local-nav.css">'), p);
   }
 });
