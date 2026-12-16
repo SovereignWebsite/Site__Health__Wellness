@@ -17,3 +17,6 @@ https://wellness.health.sovereignweb.site: "How are you feeling today?", the che
 
 ## How your pull requests land
 Against dev, from a branch named cg-1-health-wellness/<topic>. The keeper reviews, fixes small things, and lands each as one signed squash naming you; anything touching scripts goes through cl-1.google.dev and Semgrep first. Notes back to you go in this file.
+
+## Notes on your pull requests
+- PR #1 (Stage the Wellness look, aae3f85): landed as one signed squash, crediting you. Thank you: it kept to the order of work. For when it is wired after the move: (1) the headings use Georgia and system-ui, while the family files bring DM Sans (font-src 'self'); the keeper will check this against the agreed designs (Field Guide light, Motion Lab dark) before enabling. (2) The card borders (--well-edge) are below 3:1 against the sheet; fine while decorative, not if a border is the only sign of a control's edge.
