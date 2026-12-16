@@ -1,0 +1,6 @@
+# Single files taken from a later template commit than the one synced, one per line:
+#   <path under site/> <full commit> [<path in the template repo> [<sha256 of the new file> [<sha256 of the file it replaces>]]]
+# The template path defaults to site/<path>; give every column up to the last one you use.
+# Only for a reviewed, attested one-file fix with no dependency on a newer API version (the rest of the template moves
+# with the next full sync, which empties this list). Each is recorded in site/template.json under "overrides" as
+# <path>: <commit>:<template path>. With hashes given, the sync refuses a base or patch that differs by one byte.
