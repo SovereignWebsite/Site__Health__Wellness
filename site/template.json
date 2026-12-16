@@ -563,7 +563,7 @@
   },
   "index.html": {
    "template": "1862a0f2461955dd620aaf314aaf7b09fd2753d83c89c43f960304ff98a3ead4",
-   "written": "6c24aa2b26855cae5c686af960f6360adeb80f38df708aa1b529d922ca24cf13",
+   "written": "09667b4e4d3857509ef3dcd35574c9bcce8900f657e1e9f0d020bb977e4fd405",
    "how": "overlay"
   },
   "js/adaptive.mjs": {
@@ -798,7 +798,7 @@
   },
   "privacy/index.html": {
    "template": "db7f69c1c4ad478d05ab8f95c247fc8e5c02604fbc7da12cbbddce30f2969d8b",
-   "written": "1bdebe0085800e1ca6481b61c9b4c7d5cb19b4758e5765bb43a4b3b8a56c843c",
+   "written": "965a0c18ad50e4e81be0b7544e1e5f38a825cae67cfd0c22f39e6f3b6e0ab053",
    "how": "overlay"
   },
   "review/index.html": {
