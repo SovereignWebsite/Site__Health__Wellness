@@ -19,3 +19,18 @@ test('no stylesheet under site/assets/ styles the family bar', () => {
 test('the site\'s own stylesheets follow the family theme attribute (data-theme), not another one', () => {
   for (const f of sheets(`${root}site/assets`)) assert.ok(!/data-appearance/.test(readFileSync(f, 'utf8')), f);
 });
+
+test('no site focus rule reaches the family bar', () => {
+  // cl-8.programme.dev FR-1 (as Elbow's ED-R1, ed787ad): a bare ":focus-visible" under body also outlined the bar's
+  // links in rust, about 1.6:1 on the teal. Focus rules of this site's own sheets must name their part of the page.
+  for (const f of sheets(`${root}site/assets`)) {
+    for (const rule of strip(readFileSync(f, 'utf8')).split('}')) {
+      const sel = rule.split('{')[0];
+      if (!sel.includes(':focus-visible')) continue;
+      for (const s of sel.split(/,(?![^(]*\))/)) {
+        if (!s.includes(':focus-visible')) continue;
+        assert.ok(!/^\s*(body|html|:root)?(:has\([^)]*\))?\s*:focus-visible/.test(s), `${f}: ${s.trim()}`);
+      }
+    }
+  }
+});
