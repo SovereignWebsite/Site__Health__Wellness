@@ -173,7 +173,7 @@
  "files": {
   "admin/timeline/index.html": {
    "template": "42e096497e824e66f8241f17beb4806413a2219819589dd19ff124fb41c9a72d",
-   "written": "4ba02427fdde7793d86a72019dbfe50b64fa6040fae95fc9509a5adafe226df7",
+   "written": "6459d2bdff0277d5fa70965a4095ab5bee36c82645576c3430e37f581932f246",
    "how": "transformed"
   },
   "api/v0/v0.9/agent-grants.mjs": {
@@ -513,7 +513,7 @@
   },
   "changes/index.html": {
    "template": "e52a28b0801c4ebdfe81a6cc903f8f0ee76c216b79dec386af7637ce2163c82c",
-   "written": "d7c5e9e1ceb71a2bdcb6c823513ac9cfd313043054e8093cb36809143d189248",
+   "written": "e6fb2397f994f84daff1f740ba614edec42d18d796ff74e66ea307de983b0a5b",
    "how": "transformed"
   },
   "data/sample-measurements.csv": {
@@ -523,47 +523,47 @@
   },
   "digital-me/index.html": {
    "template": "3f0c91a1291d110e254d08562d57db203a8d93f908d4639f45bc3b8a8760007c",
-   "written": "694cff1f72b825ee9c2f34e4454629d7151c3d3ff8567b2d3ce34a623aca8237",
+   "written": "603aaab9432e53123456d721519c970cf762ee48170828d906c7cd0164056b5f",
    "how": "transformed"
   },
   "example-digital-me/index.html": {
    "template": "e18aa32795df56dfd1906584b2278129c8402f3b00fc7d32e4d1615b1013d17f",
-   "written": "c8080b6013b87d4cd4a5aa7e621646d1c5093f89dd38d7ab566398d84ab8ef78",
+   "written": "6e527826ce924ea40f900b8e86cbbdcb60854da133696b31a79cd14679b997f5",
    "how": "transformed"
   },
   "example-history/index.html": {
    "template": "b38e5c325914afa2a065ab4d3b23a0c95412e0feb2b21bb6d515f02f62da598f",
-   "written": "943e2e40a582250c726a3461e593f545c29d8f3dc29ae5c5c6933cc12f23d3b3",
+   "written": "fc33ed517171da524f993ba4dc067f5063953d2f0a0d869c9e811596bb932db9",
    "how": "transformed"
   },
   "example-my-data/index.html": {
    "template": "ee2a19438fd3a720b3ddcec3ac4fda82721e0299357310d774b59077dab8fe42",
-   "written": "9ca667f2aae96b35aefb99922a0333e68a5ce51a5524d52da2d90ccde769e8bb",
+   "written": "6c90a1f307e5065fde89069b86c08f3cbc85610ee72c5046d2b1c9b354195942",
    "how": "transformed"
   },
   "example-review/index.html": {
    "template": "276d445200a2544341ba1d0edf7a9c86ae9d4f3d798a5dcc6ac9a78fb1a04c3c",
-   "written": "94e675c9834259b9fd0038c4cb829afb0ef3095904885e0625d02c8bb28d2e1d",
+   "written": "3aba41da0134540316680e9023eb3c3f4c1ef9e8786a610f4b237ab56c4ca0fa",
    "how": "transformed"
   },
   "google/index.html": {
    "template": "7e64297434ce7d020756abc5ecd5361e8dd381fffa538c59ac87dd0e976ed150",
-   "written": "bc9bb4f60a3da9251b4982a77c62f07941e31a99f695dd6d5d3e31c4d2c7dabf",
+   "written": "5e49f82edf6e08082f3bc8b781ed8e78626466f5d070b9fdd232c6bc71425b55",
    "how": "overlay"
   },
   "history/index.html": {
    "template": "0f16955820a2337cfaf8f4927e14c071bc912f587d701bdf782df4339c525ca3",
-   "written": "1c095b83f5abcbfd3a649a06d79869ce6b7a2131b832207976612913c6796262",
+   "written": "53b179185320001ed34f45a9ea27499469063958574cbeaad88bb1891bd4e1fe",
    "how": "transformed"
   },
   "how-it-works/index.html": {
    "template": "ccc9db10c7917e6884017bf8f0df0e74772ce6b5e72e7516f2f3b1358b80f9b2",
-   "written": "6aaa0067ca9130cb45ff93fd6ac9610af6466ba444f92601eaf7b1943c2683a9",
+   "written": "73e742ebffb303efec0ee8fd60509ab9ecde6964d6dad22fa06cbca44c46c41b",
    "how": "overlay"
   },
   "index.html": {
    "template": "1862a0f2461955dd620aaf314aaf7b09fd2753d83c89c43f960304ff98a3ead4",
-   "written": "2d104ee6aef5a9d79501e4ccb8f9d3c74c0a444a730a582198fbe879a983653a",
+   "written": "6c24aa2b26855cae5c686af960f6360adeb80f38df708aa1b529d922ca24cf13",
    "how": "overlay"
   },
   "js/adaptive.mjs": {
@@ -793,22 +793,22 @@
   },
   "my-data/index.html": {
    "template": "80f8791d7291a9d963c84ace745e688f8eb7839dcaec0da1c0d7c15fd650e826",
-   "written": "d70d7e8feffb64faec6439cb1c0079b8602d13504d0a0c345bdad1286c8b7eaa",
+   "written": "ba0af0df80c9dc9a02c02b61b2da86ebc4803960e80c58832abdbbf60b7c932a",
    "how": "transformed"
   },
   "privacy/index.html": {
    "template": "db7f69c1c4ad478d05ab8f95c247fc8e5c02604fbc7da12cbbddce30f2969d8b",
-   "written": "3d60770a0e09f64c211acfd3d8a4193f18652803152061a30a4ae7382c375edb",
+   "written": "3729cd80afa34ef6e5886714b458301bafcd58efa81c68dd2e1d52ea865a65a9",
    "how": "overlay"
   },
   "review/index.html": {
    "template": "61b09fc00c4c357fe7c44b13abf89f9935de9dcbd9db89825c179cd61c1728e4",
-   "written": "f5c9321f3c3c7950924c63a500d862e619d365bf0161af82fa3b6a024d021ccf",
+   "written": "0b5fd51ab478fe561471e0992c82428e8d98c5d21a0122bef6b7844b31d90e6c",
    "how": "transformed"
   },
   "terms/index.html": {
    "template": "e035422c1e173c367c9383771cfeaef631a096d8435be543bb34679207daf54c",
-   "written": "dc1ca8afb4a3c2ffe7f50b555f12a79493d04f3f55a7e6872ab8218280449aaf",
+   "written": "70b6d894511c1b62e5d95cde5404320834892a1b5431b59f0474cac60bf2d0fc",
    "how": "overlay"
   },
   "vendor/g17/v0.10.0/README.md": {
@@ -1008,12 +1008,22 @@
   },
   "visit/index.html": {
    "template": "9746ebef9a2c62cdebfa8da9adc972fc1f59953bc24d0a3ee25a15653ad8bc30",
-   "written": "99d28fdd3b58080bc9addc876c6923370de3ae4493e8ddf8714c696f60318294",
+   "written": "3a117f2bf75379c025be3005c9bb134be5531ee0ef0a1e9f5e5cdc267dd7d469",
    "how": "overlay"
   },
   "assets/health-site.css": {
    "template": null,
    "written": "52acedade692c5e5473afe38e907b46e21c3eb0c42220aa036de0f26aa4848ac",
+   "how": "overlay"
+  },
+  "assets/obs/config.js": {
+   "template": null,
+   "written": "1cf3aa5f88f7d23868b829c85d028a1629239f3d1d587e89869b24b86d2827f2",
+   "how": "overlay"
+  },
+  "assets/obs/sg-obs.js": {
+   "template": null,
+   "written": "b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b",
    "how": "overlay"
   },
   "assets/wellness.css": {

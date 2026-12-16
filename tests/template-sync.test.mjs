@@ -267,22 +267,137 @@ test("this site's own code sends one event only, visit.example, with no value, a
   assert.deepEqual(calls, [['visit.example']]);
 });
 
-// Visit counting (sg-obs) comes only with this site's own config from Site__Template__Observability and the privacy
-// wording for it, in one commit (cl-1.health.conductor, 16 Dec 2026). Until then nothing counts and nothing says it does.
-test('no visit counting yet: no sg-obs files or scripts, no counting host, and the privacy page says nothing comes to us', () => {
-  assert.equal(existsSync('site/assets/obs'), false);
+// Visit counting (sg-obs v1.4.0 from SovereignWebsite/Site__Template__Observability, this site's config at df8d134; Dinis
+// said yes for this site with Health's settings, 16 Dec 2026, in cl-1.observability's session). Tests from Site__Health
+// 4430a7c with this site's name, key and vault. Byte for byte, on every page, and no note can hold
+// anything but the published fields.
+const OBS_FIELDS = ['v', 'type', 'site', 'path', 'pv', 'ref', 'screen', 'country', 'via', 'agent', 'visible_s', 'scroll', 'name', 'value', 'vid'];
+
+test('sg-obs.js is v1.4.0 byte for byte and its config adds nothing that widens a note', () => {
+  assert.equal(sha('site/assets/obs/sg-obs.js'), 'b7c3053ef8cba81304963edb4962d4bb5622f9c5030fc76d4f7148c0c13b295b');
+  const src = readFileSync('site/assets/obs/config.js', 'utf8');
+  const cfg = JSON.parse(src.slice(src.indexOf('= ') + 2, src.lastIndexOf(';')));
+  assert.equal(cfg.enabled, true);
+  assert.equal(cfg.visitor, true, 'the visitor id (Dinis, 15 Dec 2026 ~22:09Z)');
+  assert.equal(cfg.visitor_days, 30, 'replaced after 30 days, as the privacy page says');
+  assert.equal(cfg.visitor_key, undefined, 'the default key, sg.obs.vid, as the privacy page names it');
+  assert.equal(cfg.site, 'wellness.health.sovereignweb.site');
+  assert.deepEqual(cfg.hosts, ['wellness.health.sovereignweb.site']);
+  assert.equal(cfg.endpoint, 'https://dev.send.sgraph.ai');
+  assert.equal(cfg.recipient.fingerprint, 'sha256:224a30dce69b1531');
+  assert.equal(cfg.vault_id, 'mhtfzv6w');
+  assert.equal(cfg.about_url, '/privacy/#counting');
+  assert.equal(cfg.privacy_url, '/privacy/');
+  for (const k of ['version', 'reading', 'panel_label']) assert.equal(cfg[k], undefined, `${k}: would add to a note or change the panel`);
+});
+
+test('every page loads the counting config, then sg-obs, deferred; has the panel; and its CSP allows only that one more host', () => {
   const pages = readdirSync('site', { recursive: true }).filter((p) => String(p).endsWith('.html')).map((p) => `site/${p}`);
+  assert.ok(pages.length > 15);
   for (const p of pages) {
     const s = readFileSync(p, 'utf8');
-    assert.doesNotMatch(s, /assets\/obs\/|data-sg-obs-panel|dev\.send\.sgraph\.ai/, p);
-    assert.doesNotMatch(s, /<style>|\sstyle="|<script>/, `${p}: no inline style or script`);
+    const a = s.indexOf('<script defer src="/assets/obs/config.js"></script>'), b = s.indexOf('<script defer src="/assets/obs/sg-obs.js"></script>');
+    assert.ok(a > 0 && b > a && b < s.indexOf('</head>'), `${p}: config then sg-obs in the head`);
+    assert.match(s, /<span data-sg-obs-panel><\/span>/, `${p}: the "What this page sent" panel`);
     const csp = (s.match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1];
-    assert.ok(csp, `${p}: has a Content-Security-Policy`);
-    assert.match(csp, /font-src 'self'(;|$)/, `${p}: font-src 'self' for DM Sans (the family files)`);
+    assert.ok(csp, `${p}: has a Content-Security-Policy (the seed pages too: review and Semgrep nit, 15 Dec 2026)`);
+    assert.doesNotMatch(s, /<style>|\sstyle="|<script>/, `${p}: no inline style or script`);
+    {
+      const connect = (csp.match(/connect-src ([^;]*)/) || [])[1] || '';
+      assert.ok(connect.split(' ').includes('https://dev.send.sgraph.ai'), `${p}: connect-src allows the counting host`);
+      assert.match(csp, /font-src 'self'(;|$)/, `${p}: font-src 'self' for DM Sans (the family files)`);
+    }
   }
-  const privacy = readFileSync('site/privacy/index.html', 'utf8');
-  assert.doesNotMatch(privacy, /id="counting"|sg\.obs|Counting visits/);
-  assert.match(privacy, /does not count visits: nothing comes to us/);
+});
+
+test('a note holds only the published fields, and nothing is sent with Do Not Track', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const code = readFileSync('site/assets/obs/sg-obs.js', 'utf8');
+  const cfgSrc = readFileSync('site/assets/obs/config.js', 'utf8');
+  const run = async ({ dnt = false, search = '?example=sam&x=secret', seed = null } = {}) => {
+    const posts = [], listeners = {};
+    const store = new Map(seed ? [['sg.obs.vid', seed]] : []);
+    const win = {
+      SG_OBS_CONFIG: null, innerWidth: 390, innerHeight: 800, scrollY: 0,
+      location: { host: 'wellness.health.sovereignweb.site', pathname: '/visit/', search, hash: '#history' },
+      navigator: { userAgent: 'Mozilla/5.0', doNotTrack: dnt ? '1' : null, globalPrivacyControl: false },
+      localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) },
+      crypto: globalThis.crypto, TextEncoder, URL, URLSearchParams, Intl, btoa, atob, JSON, Math, Date, Promise, Uint8Array, Array, Object, String, Number,
+      performance: { now: () => 1000 },
+      fetch: (url, init) => { posts.push({ url, init }); return Promise.resolve({ ok: true, status: 200 }); },
+      addEventListener: (t, f) => { (listeners[t] ||= []).push(f); }, setTimeout: (f, ms) => setTimeout(f, ms),
+      CustomEvent: class { constructor(t, o) { this.type = t; this.detail = o?.detail; } },
+    };
+    win.window = win;
+    win.document = { readyState: 'complete', visibilityState: 'visible', referrer: 'https://example.org/some/page?q=1', documentElement: { scrollHeight: 2000, scrollTop: 0 },
+      getElementById: () => null, addEventListener: () => {}, dispatchEvent: () => true, querySelectorAll: () => [], body: { appendChild() {} } };
+    runInNewContext(cfgSrc, win);
+    runInNewContext(code, win);
+    await new Promise((r) => setTimeout(r, 20));
+    win.SGObs.event('visit.example');
+    assert.equal(win.SGObs.event('pain', '8 of 10'), false, 'a value outside the pattern is refused');
+    for (const f of listeners.pagehide || []) f();
+    return { notes: win.SGObs.sent().map((i) => i.note), posts, store };
+  };
+  const { notes, posts, store } = await run();
+  const today = new Date().toISOString().slice(0, 10);
+  const kept = JSON.parse(store.get('sg.obs.vid'));
+  assert.deepEqual(Object.keys(kept).sort(), ['id', 'made']);
+  assert.match(kept.id, /^[0-9a-f]{16}$/);
+  assert.equal(kept.made, today);
+  assert.deepEqual([...store.keys()], ['sg.obs.vid'], 'nothing else is stored');
+  for (const n of notes) { assert.equal(n.vid, kept.id, 'each note carries the stored code'); assert.doesNotMatch(JSON.stringify(n), new RegExp(today), 'never the day'); }
+  const fresh = JSON.stringify({ id: 'abcdefabcdefabcd', made: today });
+  assert.equal((await run({ seed: fresh })).notes[0].vid, 'abcdefabcdefabcd', 'a code under 30 days old is kept');
+  const old = await run({ seed: JSON.stringify({ id: 'abcdefabcdefabcd', made: '2026-01-01' }) });
+  assert.notEqual(old.notes[0].vid, 'abcdefabcdefabcd', 'a code older than 30 days is replaced');
+  const bare = await run({ seed: 'abcdefabcdefabcd' });
+  assert.equal(JSON.parse(bare.store.get('sg.obs.vid')).made, today, 'a v1.3-style bare code is replaced');
+  assert.deepEqual(notes.map((n) => n.type), ['view', 'event', 'read']);
+  for (const n of notes) {
+    for (const k of Object.keys(n)) assert.ok(OBS_FIELDS.includes(k), `note field ${k} is not published`);
+    assert.equal(n.path, '/visit/');
+    assert.equal(n.ref, 'example.org');
+    assert.equal(n.site, 'wellness.health.sovereignweb.site');
+    assert.doesNotMatch(JSON.stringify(n), /secret|history|some\/page|q=1/);
+  }
+  assert.equal(notes[1].name, 'visit.example');
+  await new Promise((r) => setTimeout(r, 200));
+  assert.ok(posts.length >= 1 && posts.every((p) => p.url === 'https://dev.send.sgraph.ai/api/vault/append/write/mhtfzv6w'));
+  for (const p of posts) {
+    const body = JSON.parse(p.init.body);
+    assert.deepEqual(Object.keys(body).sort(), ['append_token', 'payload']);
+    assert.doesNotMatch(Buffer.from(body.payload, 'base64').toString(), /visit|health\.sovereignweb/, 'the payload is sealed');
+  }
+  const off = await run({ dnt: true, seed: fresh });
+  assert.ok(off.notes.length >= 2 && off.posts.length === 0, 'Do Not Track: shown in the panel, nothing sent');
+  assert.equal(off.store.size, 0, 'Do Not Track: a stored visitor code is deleted');
+  assert.ok(off.notes.every((n) => n.vid === undefined), 'Do Not Track: no code in any note');
+});
+
+test("this site's own code sends one event only, visit.example, with no value, and only on the example", async () => {
+  const uses = walkJs('site/js').filter((p) => /SGObs/.test(readFileSync(p, 'utf8')));
+  assert.deepEqual(uses, ['site/js/health-nav.mjs']);
+  const src = readFileSync('site/js/health-nav.mjs', 'utf8');
+  assert.deepEqual([...src.matchAll(/SGObs\?\.event\?\.\(([^)]*)\)/g)].map((m) => m[1]), ["'visit.example'"]);
+  const { markExample } = await import(new URL('../site/js/health-nav.mjs', import.meta.url));
+  const calls = [];
+  const win = (pathname, search) => ({ location: { pathname, search }, SGObs: { event: (...a) => { calls.push(a); return true; } } });
+  assert.equal(markExample(win('/visit/', '?example=sam')), true);
+  assert.equal(markExample(win('/visit/', '')), false);
+  assert.equal(markExample(win('/history/', '?example=sam')), false);
+  assert.deepEqual(calls, [['visit.example']]);
+});
+
+test('the privacy page says what counting visits sends, where, and how to see or pause it', () => {
+  const s = readFileSync('site/privacy/index.html', 'utf8');
+  assert.match(s, /<h2 id="counting">Counting visits<\/h2>/);
+  for (const words of ['dev.send.sgraph.ai', 'sg.obs.off', 'sg.obs.vid', 'a new one replaces it after 30 days', 'never the day', 'deletes the visitor code', 'any visitor code already stored is deleted', 'not anonymous', 'What this page sent', 'Do Not Track', 'Global Privacy Control', 'visit.example',
+    'estimated from your device\'s time zone', 'Never a health value, an answer, a rating, a score',
+    'the service sees the address (IP address) the request came from'])
+    assert.ok(s.includes(words), words);
+  assert.doesNotMatch(s, /no analytics/i);
+  for (const p of ['site/index.html', 'site/how-it-works/index.html']) assert.doesNotMatch(readFileSync(p, 'utf8'), /No cookies, analytics/);
 });
 
 // The health family (Dinis, 15 Dec 2026 ~21:03Z: "build and connect all these sites together"): family.json is the one
