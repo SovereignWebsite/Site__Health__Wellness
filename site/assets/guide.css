@@ -1,16 +1,10 @@
 /* Field Guide and Motion Lab. Keep the family component and its pinned files separate. */
 :root{--paper:#faf7ed;--text:#193e32;--quiet:#35554d;--signal:#8c401e;--edge:#bac8bb;--action:#174a39;--on:#fff;--sheet:#fffef8;--face:Georgia,serif;--mist:#cddfd2}
-@media(prefers-color-scheme:dark){:root:not([data-appearance=light]){--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}}
-:root[data-appearance=dark]{--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}}
+:root[data-theme=dark]{--paper:#031026;--text:#f0f8ff;--quiet:#bed1df;--signal:#83dfeb;--edge:#334f67;--action:#bef782;--on:#102032;--sheet:#0e233a;--face:system-ui,sans-serif;--mist:#143f58}
 /* Health Studio, December 2026. Local presentation only. The keeper owns /family/. */
 :root{--guide-font:var(--fam-font,system-ui,sans-serif)}
 body:has(.guide-head){--fg:var(--text);--bg:var(--paper);--accent:var(--action);--line:var(--edge);--muted:var(--quiet);background:var(--paper);color:var(--text);font-family:var(--guide-font)}
-body:has(.guide-head) .health-sites{background:var(--paper);border-bottom:1px solid var(--edge);gap:clamp(.85rem,1.65vw,1.9rem);scrollbar-color:var(--edge) transparent}
-body:has(.guide-head) .health-sites a{color:var(--quiet);font:400 .84rem/1.5 var(--guide-font)}
-body:has(.guide-head) .health-sites a:first-child{font-size:1rem;letter-spacing:-.04em;font-weight:700;color:var(--text);background:url(./pulse.svg) no-repeat left center/1.42rem;padding-left:1.8rem}
-body:has(.guide-head) .health-sites a:first-child::before{content:"Sovereign "}
-body:has(.guide-head) .health-sites a[aria-current]{color:var(--signal);font-weight:700;text-underline-offset:.35em}
-body:has(.guide-head) .health-sites::-webkit-scrollbar-thumb{background:var(--edge)}
 body:has(.study) header.guide-head,body header.guide-head{
   display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.4rem;box-sizing:border-box;
   padding:.95rem 0;margin:0 auto;border-bottom:1px solid var(--edge);
