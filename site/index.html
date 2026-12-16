@@ -2,97 +2,168 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wellness</title>
-<meta name="description" content="Wellness in the Sovereignty Health family. Client-side only; no person's data in the repository.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Wellness | How are you feeling today?</title>
+<meta name="description" content="A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wellness">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://wellness.health.sovereignweb.site/">
-<meta property="og:title" content="Wellness">
-<meta property="og:description" content="Wellness in the Sovereignty Health family. Client-side only; no person's data in the repository.">
+<meta property="og:title" content="Wellness | How are you feeling today?">
+<meta property="og:description" content="A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.">
 <meta property="og:image" content="https://wellness.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Wellness">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wellness">
-<meta name="twitter:description" content="Wellness in the Sovereignty Health family. Client-side only; no person's data in the repository.">
+<meta name="twitter:title" content="Wellness | How are you feeling today?">
+<meta name="twitter:description" content="A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.">
 <meta name="twitter:image" content="https://wellness.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://wellness.health.sovereignweb.site/">
-<link rel="stylesheet" href="/page.css">
-<link rel="stylesheet" href="/family/health-family.css">
-<script type="module" src="/family/health-family.mjs"></script>
+<link rel="stylesheet" href="assets/visit.css">
+<link rel="stylesheet" href="assets/dark/visit.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/dark/home.css">
+<link rel="stylesheet" href="assets/landing.css">
+<link rel="stylesheet" href="assets/dark/landing.css">
+<script type="module" src="js/home.mjs"></script>
+<link rel="stylesheet" href="assets/meter.css">
+<link rel="stylesheet" href="assets/dark/meter.css">
+<script type="module" src="js/meter.mjs"></script>
 <link rel="stylesheet" href="/assets/guide.css">
-<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
-<link rel="stylesheet" href="/assets/local-nav.css">
+<link rel="stylesheet" href="/assets/dark/guide.css">
+<script src="/js/health-theme.js"></script>
+<link rel="stylesheet" href="/family/health-family.css">
+<link rel="stylesheet" href="/assets/health-site.css">
+<link rel="stylesheet" href="/assets/dark/health-site.css">
+<script type="module" src="/js/health-nav.mjs"></script>
 </head>
-<body>
+<body class="landing health-home">
 <a class="skip" href="#main">Skip to content</a>
-<nav class="health-sites" aria-label="Health family" data-health-family></nav>
-<details class="family-credit">
-  <summary>Sovereign Website</summary>
-  <ul>
-    <li><a href="/start/">Start here</a></li>
-    <li><a href="/agents/">Use with your AI</a></li>
-    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
-    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
-    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
-    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
-    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
-    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
-    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
-    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
-    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
-    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
-  </ul>
-</details>
-<header class="top guide-head">
-  <a class="name" href="/">Wellness</a>
-  <nav class="own local-links" aria-label="This site"><a href="https://health.sovereignweb.site/check-up/">Check-up</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a></nav>
-  <a class="clinic" href="https://platform.health.sovereignweb.site/work-with-us/#clinicians">For clinics <span aria-hidden="true">↗</span></a>
-
+<nav class="health-sites" aria-label="Health family" data-health-family><a href="https://health.sovereignweb.site/">Health</a><a href="https://wellness.health.sovereignweb.site/" aria-current="page">Wellness</a><a href="https://metrics.health.sovereignweb.site/">Health metrics</a><a href="https://supplements.health.sovereignweb.site/">Supplements</a><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a><a href="https://simulation.health.sovereignweb.site/">Simulation</a><a href="https://shoulder.health.sovereignweb.site/">Shoulder</a><a href="https://elbow.health.sovereignweb.site/">Elbow</a><a href="https://ankle.health.sovereignweb.site/">Ankle</a><a href="https://platform.health.sovereignweb.site/">Platform</a></nav>
+<header class="mast guide-head">
+  <a class="brand" href="./">
+    <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><path d="M5 19h7l3-9 6 16 3-7h7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    Health check
+  </a>
+  <nav aria-label="Health check"><a href="/google/">Start a check-up</a><a href="/how-it-works/">How it works</a><a href="/privacy/">Privacy</a></nav>
 </header>
 <main id="main">
-<div class="study"><div class="words"><span class="guide-eyebrow">Wellness · Personal check-up</span>
-<h1>How have <em>you been?</em></h1>
-<p>Think back over your week. How did you sleep? What did you enjoy? Record how you feel and see what changes between check-ups.</p>
-<div class="guide-links"><a class="guide-primary" href="https://health.sovereignweb.site/check-up/">Start a check-up ↗</a>
-<a href="https://health.sovereignweb.site/visit/">Try without an account</a></div>
-<p class="fine">The check-up currently opens on Health. You can save answers to your Google Drive there. Information, not medical advice.</p></div>
-<div class="guide-art"><div class="guide-card">
-<span>Fictional week · Sleep</span><strong>Hours each night</strong>
-<ul class="sample" aria-label="Illustrative hours of sleep from Monday to Sunday"><li class="six">6</li><li class="seven">7</li><li class="five">5</li><li class="seven">7</li><li class="six">6</li><li class="eight">8</li><li class="seven">7</li></ul>
-<small>Monday to Sunday · Example only</small></div></div></div>
-<section class="guide-notes" aria-labelledby="guide-title">
-<div><small>Field notes</small><h2 id="guide-title">Come back to compare</h2></div>
-<p>The check-up covers sleep, activity, food and drink, habits and wellbeing. Use the same questions to compare how you felt on different days.</p>
-<p><a href="https://health.sovereignweb.site/visit/?example=1">Explore a fictional history</a> without connecting Google. Your own check-ups use your Google Drive.</p>
-</section><h2>Health family</h2>
-<!-- health-family-list: from /family/family.json (version 1) -->
-<ul class="plain">
-<li><a href="https://health.sovereignweb.site/">Health</a>: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.</li>
-<li><a href="https://wellness.health.sovereignweb.site/">Wellness</a>: Wellness in the Sovereignty Health family. Client-side only; no person's data in the repository.</li>
-<li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a>: A personal health data repository: your files and records, kept in your own Google Drive, with a Google sign-in.</li>
-<li><a href="https://supplements.health.sovereignweb.site/">Supplements</a>: Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.</li>
-<li><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>: A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.</li>
-<li><a href="https://simulation.health.sovereignweb.site/">Simulation</a>: "What if" simulations on a digital body: limitations in, stress points and side effects out. Client-side only; no person's data in the repository.</li>
-<li><a href="https://shoulder.health.sovereignweb.site/">Shoulder</a>: Zoomed-in 3D diagrams and animations of the shoulder, for biomechanics. Client-side only; no person's data in the repository.</li>
-<li><a href="https://elbow.health.sovereignweb.site/">Elbow</a>: Zoomed-in 3D diagrams and animations of the elbow and arm, for biomechanics. Client-side only; no person's data in the repository.</li>
-<li><a href="https://ankle.health.sovereignweb.site/">Ankle</a>: Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.</li>
-<li><a href="https://platform.health.sovereignweb.site/">Platform</a>: The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.</li>
+  <div class="study"><div class="words"><span class="guide-eyebrow">Wellness · Personal check-up</span>
+    <h1>How have <em>you been?</em></h1>
+    <p>Think back over your week. How did you sleep? What did you enjoy? Record how you feel and see what changes between check-ups.</p>
+    <div class="guide-links"><a class="guide-primary google-login" href="/google/">Sign in with Google</a>
+      <a href="/visit/">Try it without an account</a></div>
+    <p class="fine">Signing in saves your check-ups to your own Google Drive, encrypted in your browser first. Without an account, a practice run in this tab sends none of your answers anywhere, and reloading clears it. Information, not medical advice.</p></div>
+    <div class="guide-art"><div class="guide-card">
+      <span>Fictional week · Sleep</span><strong>Hours each night</strong>
+      <ul class="sample" aria-label="Illustrative hours of sleep from Monday to Sunday"><li class="six">6</li><li class="seven">7</li><li class="five">5</li><li class="seven">7</li><li class="six">6</li><li class="eight">8</li><li class="seven">7</li></ul>
+      <small>Monday to Sunday · Example only</small></div></div></div>
+  <section class="guide-notes" aria-labelledby="guide-title">
+    <div><small>Field notes</small><h2 id="guide-title">Come back to compare</h2></div>
+    <p>The check-up covers sleep, activity, food and drink, habits and wellbeing. Use the same questions to compare how you felt on different days.</p>
+    <p><a href="/visit/?example=1">Explore a fictional history</a> without connecting Google. Your own check-ups use your Google Drive.</p>
+  </section>
+
+  <section class="benefits" aria-labelledby="steps-title">
+    <h2 class="sr" id="steps-title">How a check-up works</h2>
+    <div class="benefit"><span>01</span><div class="copy"><h3>Check in</h3><p>Answer 18 short questions across five areas of daily life.</p></div></div>
+    <div class="benefit"><span>02</span><div class="copy"><h3>Compare</h3><p>See your check-ups in a chart, a table or one at a time.</p></div></div>
+    <div class="benefit"><span>03</span><div class="copy"><h3>Keep it yours</h3><p>Your record lives in your own Google Drive, not on our servers.</p></div></div>
+  </section>
+
+  <section class="band keep" aria-labelledby="keep-title">
+    <div class="band-head">
+      <p class="eyebrow">Your data</p>
+      <h2 id="keep-title">Kept by you, not by us.</h2>
+      <p class="lede">This site is a set of static pages. Your browser does the work; nothing you enter is sent to us.</p>
+      <a class="more" href="/privacy/">Read the privacy page <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="facts">
+      <li>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7.5 7.5 3h9L21 7.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 8h18M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <h3>In your Drive</h3>
+        <p>Each check-up is a row in a spreadsheet in your own Drive. The site has no database of its own.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5v-3a4 4 0 0 1 8 0v3M12 14.5V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <h3>Encrypted in your browser</h3>
+        <p>Your answers are encrypted before they are saved, with a key kept in your Drive's app data.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <h3>No tracking</h3>
+        <p>No cookies, advertising or visit counting: <a href="/privacy/#us">nothing comes to us</a>.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <h3>Delete it any time</h3>
+        <p>Delete the spreadsheet and the app data in your Drive, and it is gone. The privacy page says how.</p>
+      </li>
+    </ul>
+  </section>
+
+
+  <section class="band family" id="family" aria-labelledby="family-title">
+    <div class="band-head">
+      <p class="eyebrow">Health family</p>
+      <h2 id="family-title">The health family</h2>
+      <p class="lede">Each site does one thing. Those that keep your records keep them in your own Google Drive, not on our servers.</p>
+    </div>
+    <ul class="health-family-list">
+  <li><a href="https://health.sovereignweb.site/">Health</a>: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.</li>
+  <li><a href="https://wellness.health.sovereignweb.site/">Wellness</a>: Wellness in the Sovereignty Health family. Client-side only; no person's data in the repository.</li>
+  <li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a>: A personal health data repository: your files and records, kept in your own Google Drive, with a Google sign-in.</li>
+  <li><a href="https://supplements.health.sovereignweb.site/">Supplements</a>: Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.</li>
+  <li><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>: A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person's data in the repository.</li>
+  <li><a href="https://simulation.health.sovereignweb.site/">Simulation</a>: &quot;What if&quot; simulations on a digital body: limitations in, stress points and side effects out. Client-side only; no person's data in the repository.</li>
+  <li><a href="https://shoulder.health.sovereignweb.site/">Shoulder</a>: Zoomed-in 3D diagrams and animations of the shoulder, for biomechanics. Client-side only; no person's data in the repository.</li>
+  <li><a href="https://elbow.health.sovereignweb.site/">Elbow</a>: Zoomed-in 3D diagrams and animations of the elbow and arm, for biomechanics. Client-side only; no person's data in the repository.</li>
+  <li><a href="https://ankle.health.sovereignweb.site/">Ankle</a>: Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person's data in the repository.</li>
+  <li><a href="https://platform.health.sovereignweb.site/">Platform</a>: The Sovereignty Health platform: the templates, the agents and the setup it offers, moved out of the health hub. Client-side only; no person's data in the repository.</li>
 </ul>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
-<footer>
-<nav class="site-links" aria-label="About this site">
-  <a href="/start/">Start here</a>
-  <a href="/agents/">Use with your AI</a>
-  <a href="/admin/">How this site was made</a>
-  <a href="/policy/">How this site is governed</a>
-</nav>
-A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Wellness">github.com/SovereignWebsite/Site__Health__Wellness</a>.</footer>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title">More from the health family.</h2>
+      <p>Keep your own health files with <a href="https://metrics.health.sovereignweb.site/">Health metrics</a>, track what you take with <a href="https://supplements.health.sovereignweb.site/">Supplements</a>, or <a href="/#family">see every site</a>.</p>
+    </div>
+    <div class="actions">
+      <a class="google-login start" href="/google/">Start a check-up</a>
+    </div>
+  </section>
 </main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="./">
+        <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><path d="M5 19h7l3-9 6 16 3-7h7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        Health check
+      </a>
+      <p>A personal wellbeing check you keep in your own Google Drive.</p>
+      <p class="notice-line">Information, not medical advice. Your health data stays in your own browser or your own Google Drive, never on our servers.</p>
+    </div>
+    <nav aria-labelledby="foot-product">
+      <h2 id="foot-product">Product</h2>
+      <ul><li><a href="how-it-works/">How it works</a></li><li><a href="privacy/">Privacy</a></li><li><a href="terms/">Terms</a></li><li><a href="mailto:agent@riskmandate.ai">Contact us</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-try">
+      <h2 id="foot-try">Try it</h2>
+      <ul><li><a href="visit/?example=1">Example visits</a></li><li><a href="visit/">Rehearsal</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-about">
+      <h2 id="foot-about">About</h2>
+      <ul><li><a href="/start/">Sovereign Website</a></li><li><a href="/admin/">About this site</a></li><li><a href="/agents/">For agents</a></li><li><a href="/policy/">Governance</a></li><li><a href="https://github.com/SovereignWebsite/Site__Health__Wellness">Source code</a></li></ul>
+    </nav>
+  </div>
+  <div class="health-credit">
+    <p>Technology by <a href="https://riskmandate.ai/">RiskMandate</a>.</p>
+    <p>Information, not medical advice. <a href="/privacy/">Privacy</a>. <a href="mailto:agent@riskmandate.ai">Contact us</a>. Based on the <a href="https://health-check.template.sovereignweb.site/">health check template</a>.</p>
+  </div>
+</footer>
 </body>
 </html>
