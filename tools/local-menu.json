@@ -1,16 +1,16 @@
 {
   "links": [
     [
-      "Check-up",
-      "https://health.sovereignweb.site/check-up/"
+      "Start a check-up",
+      "/google/"
     ],
     [
-      "Start here",
-      "/start/"
+      "How it works",
+      "/how-it-works/"
     ],
     [
-      "Use with your AI",
-      "/agents/"
+      "Privacy",
+      "/privacy/"
     ]
   ],
   "clinic": [

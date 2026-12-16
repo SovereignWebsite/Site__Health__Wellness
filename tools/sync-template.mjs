@@ -117,7 +117,19 @@ const familyList = '<ul class="health-family-list">\n' + family.sites.map((f) =>
 const credit = partial('footer-credit.html');
 const footAbout = partial('foot-about.html');
 const notice = partial('notice-line.html');
-const mastNav = partial('masthead-nav.html');
+// The masthead's menu, from this site's own entry in the family manifest (files/family/family.json, the hub's,
+// byte for byte), as on Site__Health 924e835: the same menu as the seed pages' (tools/local-menu.json). The account
+// switch (js/health-nav.mjs) still owns the signed-in links, found by the nav's aria-label.
+const own = family.sites.find((s) => s.id === 'wellness');
+const platformSite = family.sites.find((s) => s.id === 'platform');
+const mastNav = '<nav class="local-links" aria-label="Health check">' + own.menu.links.map(([label, url]) => {
+  if (!/^\/[a-z-]+\/$/.test(url)) throw Error(`Expected a local page in Wellness's menu: ${url}`);
+  return `<a href="${escHtml(url)}">${escHtml(label)}</a>`;
+}).join('') + '</nav>';
+const [clinicLabel, clinicUrl] = own.menu.clinic;
+if (clinicUrl !== platformSite.url + 'work-with-us/#clinicians') throw Error('Unexpected clinic destination');
+const clinicLink = linkable.has(platformSite.url)
+  ? `\n  <a class="clinic" href="${escHtml(clinicUrl)}">${escHtml(clinicLabel)} <span aria-hidden="true">↗</span></a>` : '';
 // Each stylesheet's dark rules sit in assets/dark/<name>.css, linked right after it (darkLinks), so a page takes only
 // the dark rules of the stylesheets it loads, in the same order as the light ones.
 const style = '<script src="/js/health-theme.js"></script>\n<link rel="stylesheet" href="/family/health-family.css">\n<link rel="stylesheet" href="/assets/health-site.css">\n<link rel="stylesheet" href="/assets/dark/health-site.css">';
@@ -172,7 +184,7 @@ function transform(html, path) {
     s = s.replace(/\s*<div id="hc-credit"[^>]*><\/div>/, '');
     // The masthead's own links: the capture journey, how it works and Privacy.
     const here = '/' + path.replace(/index\.html$/, '');
-    s = s.replace(/<nav aria-label="Health check">[\s\S]*?<\/nav>/, mastNav.replace(`href="${here}"`, `href="${here}" aria-current="page"`));
+    s = s.replace(/<nav aria-label="Health check">[\s\S]*?<\/nav>/, () => mastNav.replace(`href="${here}"`, `href="${here}" aria-current="page"`) + clinicLink);
     s = s.replace(/<a href="https:\/\/github\.com\/SovereignWebsite\/Site__Template__Health-Check">Source code<\/a>/g,
       `<a href="${SOURCE}">Source code</a>`);
     // The credit goes inside the page's last footer (one contentinfo landmark), or in a new one if it has none.

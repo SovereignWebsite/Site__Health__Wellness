@@ -17,10 +17,10 @@ const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
 // This site's own seed pages; the pages the sync writes are checked by tests/template-sync.test.mjs.
 const all = ['site/start/index.html', 'site/agents/index.html', 'site/admin/index.html', 'site/policy/index.html'];
 
-test('the family files are byte for byte Site__Health 924e835', () => {
+test('the family files are byte for byte Site__Health 60eaf7b (the hub\'s Wellness cut-over, attested Site__Agent__Security f83aef7)', () => {
   const pins = {
-    'site/family/family.json': '85464596b2071920eb3ea8962386caaa471eb24322b1c1dd8c5cb764e01871a7',
-    'site/family/health-family.css': '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6',
+    'site/family/family.json': 'c464d249a6f8372db2ec2c3ca42df266c20844792f725733f5b1b418210bf9a3',
+    'site/family/health-family.css': 'cacf305f2d064d68fa89ea6b5bf80f092b6bd03c81d33e8f4d098b7766dbc8a0',
     'site/family/health-family.mjs': '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea',
     'site/family/fonts/DMSans_400Regular.woff': '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427',
     'site/family/fonts/DMSans_700Bold.woff': '0d9f38fa8d524dacae577263afa3df290c80deef2ae0b0c211800013881c4a79',
@@ -70,11 +70,23 @@ test('the local menu is Wellness\'s menu in family.json, and every seed page wit
   const fam = JSON.parse(read('site/family/family.json'));
   const menu = fam.sites.find((s) => s.id === 'wellness').menu;
   assert.deepEqual(JSON.parse(read('tools/local-menu.json')), menu);
-  const seed = all.filter((p) => /<header class="top(?: guide-head)?">/.test(read(p)));
-  assert.ok(seed.length >= 5);
+  const seed = pages('site').filter((p) => /<header class="top(?: guide-head)?">/.test(read(p)));
+  assert.ok(seed.length >= 4, 'admin, agents, policy and start (the home is the check-up\'s masthead page)');
   for (const p of seed) {
     const h = read(p);
     for (const [title, url] of menu.links) assert.ok(h.includes(`href="${url}"`) && h.includes(`>${title}</a>`), `${p}: ${title}`);
     assert.ok(h.includes('<link rel="stylesheet" href="/assets/local-nav.css">'), p);
+  }
+});
+
+test('the masthead pages show the same menu, built by the sync from family.json, with For clinics', () => {
+  const menu = JSON.parse(read('site/family/family.json')).sites.find((s) => s.id === 'wellness').menu;
+  const nav = '<nav class="local-links" aria-label="Health check">' + menu.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join('') + '</nav>';
+  const mast = pages('site').filter((p) => !p.startsWith('site/api') && read(p).includes('<header class="mast'));
+  assert.ok(mast.length >= 10, `${mast.length} masthead pages`);
+  for (const p of mast) {
+    const h = read(p).replace(/ aria-current="page"/g, '');
+    assert.ok(h.includes(nav), `${p}: the menu`);
+    assert.ok(h.includes(`<a class="clinic" href="${menu.clinic[1]}">${menu.clinic[0]} <span aria-hidden="true">↗</span></a>`), `${p}: For clinics`);
   }
 });
